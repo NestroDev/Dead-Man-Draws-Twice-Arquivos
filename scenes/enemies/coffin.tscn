@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/coffin.gd" id="2_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/coffin_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scripts/components/hit_box.gd" id="4_hitbox"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/swing.wav" id="5_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slam.wav" id="6_slam"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(18, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 10.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_swing"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("5_swing")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_slam"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("6_slam")
+
+[node name="Coffin" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+move_speed = 62.0
+bounty = 15
+knockback_scale = 0.45
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_front"
+autoplay = "idle_front"
+offset = Vector2(-50, -53)
+
+[node name="BodyShape" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Health" parent="."]
+max_health = 6
+
+[node name="Shape" parent="HurtBox"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("4_hitbox")
+
+[node name="Shape" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_hit")
+
+[node name="AttackCooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="Swing" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_swing")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="Slam" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_slam")
+volume_db = -2.0
+bus = &"SFX"
+

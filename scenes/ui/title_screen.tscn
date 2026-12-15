@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
+[ext_resource type="Script" path="res://scripts/ui/menu_controller.gd" id="2_menu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/player_side.png" id="3_player"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/cactus_bandit_frames.tres" id="4_cactus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/tumbleweed.png" id="5_tumbleweed"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/welcome_to_the_wild_west_loop.ogg" id="6_music"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="7_settings"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_side_0"]
+atlas = ExtResource("3_player")
+region = Rect2(0, 0, 48, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_side_1"]
+atlas = ExtResource("3_player")
+region = Rect2(48, 0, 48, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_side_2"]
+atlas = ExtResource("3_player")
+region = Rect2(96, 0, 48, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_side_3"]
+atlas = ExtResource("3_player")
+region = Rect2(144, 0, 48, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_side_4"]
+atlas = ExtResource("3_player")
+region = Rect2(192, 0, 48, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_side_5"]
+atlas = ExtResource("3_player")
+region = Rect2(240, 0, 48, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_menu_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_side_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_side_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_side_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_side_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_side_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_side_5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+offsets = PackedFloat32Array(0, 0.45, 0.72, 1)
+colors = PackedColorArray(0.17, 0.11, 0.18, 1, 0.48, 0.2, 0.22, 1, 0.88, 0.5, 0.3, 1, 0.98, 0.76, 0.45, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+width = 8
+height = 180
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Sky" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_sky")
+expand_mode = 1
+
+[node name="Landscape" type="Node2D" parent="."]
+
+[node name="Sun" type="Polygon2D" parent="Landscape"]
+color = Color(1, 0.86, 0.55, 1)
+polygon = PackedVector2Array(250.0, 122.0, 249.7, 125.5, 248.6, 128.9, 247.0, 132.0, 244.7, 134.7, 242.0, 137.0, 238.9, 138.6, 235.5, 139.7, 232.0, 140.0, 228.5, 139.7, 225.1, 138.6, 222.0, 137.0, 219.3, 134.7, 217.0, 132.0, 215.4, 128.9, 214.3, 125.5, 214.0, 122.0, 214.3, 118.5, 215.4, 115.1, 217.0, 112.0, 219.3, 109.3, 222.0, 107.0, 225.1, 105.4, 228.5, 104.3, 232.0, 104.0, 235.5, 104.3, 238.9, 105.4, 242.0, 107.0, 244.7, 109.3, 247.0, 112.0, 248.6, 115.1, 249.7, 118.5)
+
+[node name="FarMesas" type="Polygon2D" parent="Landscape"]
+color = Color(0.55, 0.25, 0.28, 1)
+polygon = PackedVector2Array(0, 180, 0, 128, 18, 128, 22, 122, 58, 122, 62, 128, 96, 130, 118, 130, 122, 116, 150, 116, 154, 124, 188, 126, 205, 126, 209, 112, 240, 112, 244, 122, 282, 124, 300, 124, 304, 118, 320, 118, 320, 180)
+
+[node name="NearMesas" type="Polygon2D" parent="Landscape"]
+color = Color(0.36, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 180, 0, 140, 30, 140, 34, 134, 70, 134, 74, 142, 110, 144, 150, 144, 156, 138, 176, 138, 180, 144, 230, 145, 250, 145, 254, 136, 290, 136, 294, 142, 320, 142, 320, 180)
+
+[node name="Ground" type="Polygon2D" parent="Landscape"]
+color = Color(0.42, 0.24, 0.18, 1)
+polygon = PackedVector2Array(0, 152, 320, 152, 320, 180, 0, 180)
+
+[node name="GroundEdge" type="Polygon2D" parent="Landscape"]
+color = Color(0.62, 0.38, 0.24, 1)
+polygon = PackedVector2Array(0, 152, 320, 152, 320, 153, 0, 153)
+
+[node name="Dust" type="CPUParticles2D" parent="Landscape"]
+position = Vector2(-10, 140)
+amount = 24
+lifetime = 8.0
+preprocess = 8.0
+emission_shape = 3
+emission_rect_extents = Vector2(4, 24)
+direction = Vector2(1, -0.1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 50.0
+color = Color(0.98, 0.84, 0.64, 0.45)
+
+[node name="Player" type="AnimatedSprite2D" parent="Landscape"]
+position = Vector2(46, 160)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_menu_player")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-23, -41)
+
+[node name="Cactus" type="AnimatedSprite2D" parent="Landscape"]
+position = Vector2(274, 160)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_cactus")
+animation = &"idle_side"
+autoplay = "idle_side"
+centered = false
+offset = Vector2(-22, -39)
+flip_h = true
+
+[node name="Tumbleweed" type="Sprite2D" parent="Landscape"]
+unique_name_in_owner = true
+position = Vector2(-20, 152)
+texture = ExtResource("5_tumbleweed")
+offset = Vector2(0, -6)
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 66.0
+grow_horizontal = 2
+pivot_offset = Vector2(160, 32)
+theme_type_variation = &"BigTitleLabel"
+text = "DEAD MEN
+DRAW TWICE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 66.0
+offset_bottom = 79.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.87, 0.73, 1)
+text = "Atravesse os 3 andares e cobre as recompensas."
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 82.0
+offset_right = 60.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternButton"
+text = "JOGAR"
+
+[node name="ControlsButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternButton"
+text = "CONTROLES"
+
+[node name="SettingsButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternButton"
+text = "CONFIGURAÇÕES"
+
+[node name="QuitButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternButton"
+text = "SAIR"
+
+[node name="Best" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+text = "MAIOR RECOMPENSA: $0"
+horizontal_alignment = 1
+
+[node name="ControlsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -86.0
+offset_right = 130.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ControlsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "CONTROLES"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="ControlsPanel/VBox"]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.96, 0.87, 0.73, 1)
+theme_override_constants/line_spacing = -2
+text = "Mover: WASD  |  analógico esq.
+Mirar: mouse  |  analógico dir.
+Atirar: botão esq.  |  RT
+Rolar: espaço ou botão dir.  |  LT ou B
+Recarregar: R  |  X      Trocar arma: Q  |  Y
+Pegar / abrir baú: E  |  A      Pausar: Esc  |  Start
+Tela cheia: F11
+No celular: controles na tela (analógicos e botões)."
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="ControlsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternButton"
+text = "VOLTAR"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("7_settings")]
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.05, 0.07, 1)
+
+[node name="TumbleweedTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="MenuController" type="Node" parent="."]
+script = ExtResource("2_menu")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_music")
+autoplay = true
+bus = &"Music"
+
+[connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Buttons/ControlsButton" to="." method="_on_controls_button_pressed"]
+[connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="closed" from="SettingsMenu" to="." method="_on_settings_closed"]
+[connection signal="pressed" from="Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="ControlsPanel/VBox/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="timeout" from="TumbleweedTimer" to="." method="_on_tumbleweed_timer_timeout"]

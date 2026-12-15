@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="1_settings"]
+[ext_resource type="Script" path="res://scripts/ui/menu_controller.gd" id="2_menu"]
+
+[node name="SettingsMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 50
+script = ExtResource("1_settings")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.05, 0.07, 0.75)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -86.0
+offset_right = 105.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "CONFIGURAÇÕES"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="FullscreenCheck" type="CheckButton" parent="Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternCheck"
+text = "TELA CHEIA"
+
+[node name="MusicRow" type="HBoxContainer" parent="Panel/VBox"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MusicLabel" type="Label" parent="Panel/VBox/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MenuLabel"
+text = "MÚSICA"
+
+[node name="MusicSlider" type="HSlider" parent="Panel/VBox/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SfxRow" type="HBoxContainer" parent="Panel/VBox"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SfxLabel" type="Label" parent="Panel/VBox/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MenuLabel"
+text = "EFEITOS"
+
+[node name="SfxSlider" type="HSlider" parent="Panel/VBox/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="ShakeCheck" type="CheckButton" parent="Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternCheck"
+button_pressed = true
+text = "TREMOR DA TELA"
+
+[node name="ResetButton" type="Button" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternButton"
+theme_override_colors/font_color = Color(0.84, 0.45, 0.42, 1)
+text = "APAGAR RECORDE"
+
+[node name="Separator2" type="HSeparator" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"WesternButton"
+text = "VOLTAR"
+
+[node name="MenuController" type="Node" parent="."]
+script = ExtResource("2_menu")
+
+[connection signal="toggled" from="Panel/VBox/FullscreenCheck" to="." method="_on_fullscreen_check_toggled"]
+[connection signal="toggled" from="Panel/VBox/ShakeCheck" to="." method="_on_shake_check_toggled"]
+[connection signal="value_changed" from="Panel/VBox/MusicRow/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="Panel/VBox/SfxRow/SfxSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="Panel/VBox/ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="focus_exited" from="Panel/VBox/ResetButton" to="." method="_on_reset_button_focus_exited"]
+[connection signal="pressed" from="Panel/VBox/BackButton" to="." method="_on_back_button_pressed"]

@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/reload_under.png" id="2_under"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/reload_fill.png" id="3_fill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/infinity.png" id="4_infinity"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 85.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Hearts" type="HBoxContainer" parent="Root/TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Hats" type="HBoxContainer" parent="Root/TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="BottomLeft" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -19.0
+offset_right = 105.0
+offset_bottom = -3.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="AmmoRow" type="HBoxContainer" parent="Root/BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="WeaponIcon" type="TextureRect" parent="Root/BottomLeft/AmmoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="Bullets" type="HBoxContainer" parent="Root/BottomLeft/AmmoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Reserve" type="Label" parent="Root/BottomLeft/AmmoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "0"
+
+[node name="Infinity" type="TextureRect" parent="Root/BottomLeft/AmmoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_infinity")
+stretch_mode = 2
+
+[node name="ReloadBar" type="TextureProgressBar" parent="Root/BottomLeft"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+max_value = 1.0
+step = 0.01
+texture_under = ExtResource("2_under")
+texture_progress = ExtResource("3_fill")
+texture_progress_offset = Vector2(1, 1)
+
+[node name="Wave" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 3.0
+offset_right = -5.0
+offset_bottom = 19.0
+grow_horizontal = 0
+pivot_offset = Vector2(75, 8)
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.18, 1)
+theme_override_constants/outline_size = 4
+text = "ONDA 1"
+horizontal_alignment = 2
+
+[node name="Banner" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+theme_type_variation = &"TitleLabel"
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.18, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopCenter" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 3.0
+offset_right = 70.0
+offset_bottom = 15.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Score" type="Label" parent="Root/TopCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+text = "$0"
+
+[node name="FloorInfo" type="Label" parent="Root/TopCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.87, 0.73, 1)
+text = "ANDAR 1/3"
+
+[node name="Time" type="Label" parent="Root/TopCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.87, 0.73, 1)
+text = "00:00"

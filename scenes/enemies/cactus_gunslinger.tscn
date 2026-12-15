@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/cactus_bandit.tscn" id="1_base"]
+
+[node name="CactusGunslinger" instance=ExtResource("1_base")]
+move_speed = 44.0
+bounty = 20
+max_per_wave = 2
+knockback_scale = 0.7
+bullets_per_shot = 3
+spread_deg = 16.0
+aim_error_deg = 4.0
+attack_cooldown_min = 1.2
+attack_cooldown_max = 2.0
+
+[node name="Sprite" parent="."]
+self_modulate = Color(1, 0.72, 0.68, 1)
+
+[node name="Health" parent="."]
+max_health = 6

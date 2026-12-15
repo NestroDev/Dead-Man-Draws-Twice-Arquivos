@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://b32hm6cbwachw"
+path="res://.godot/imported/wingtip-pixel.fnt-390732ab2478f371d6899e207bef9ad9.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/wingtip/wingtip-pixel.fnt"
+dest_files=["res://.godot/imported/wingtip-pixel.fnt-390732ab2478f371d6899e207bef9ad9.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

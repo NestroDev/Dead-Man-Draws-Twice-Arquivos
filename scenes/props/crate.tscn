@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/cover.gd" id="1_cover"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/atlas.png" id="2_atlas"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/hurt_box.gd" id="4_hurtbox"]
+[ext_resource type="Shader" path="res://resources/shaders/flash.gdshader" id="5_flash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/wood_hit.wav" id="6_hit"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+resource_local_to_scene = true
+shader = ExtResource("5_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(20, 18)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hit"]
+random_pitch = 1.15
+streams_count = 1
+stream_0/stream = ExtResource("6_hit")
+
+[node name="Crate" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_cover")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+texture = ExtResource("2_atlas")
+centered = false
+offset = Vector2(-10, -20)
+region_enabled = true
+region_rect = Rect2(501, 252, 21, 20)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5.0)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 4
+invulnerability_time = 0.0
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 384
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -9.0)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_hit")
+volume_db = -6.0
+max_polyphony = 3
+bus = &"SFX"
+
+[connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
+[connection signal="died" from="Health" to="." method="_on_health_died"]

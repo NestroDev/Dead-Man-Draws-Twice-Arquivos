@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/casing.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapons/casing.png" id="2_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/casing.wav" id="3_sound"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_casing"]
+random_pitch = 1.25
+streams_count = 1
+stream_0/stream = ExtResource("3_sound")
+
+[node name="Casing" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="LandSound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_casing")
+volume_db = -10.0
+bus = &"SFX"
+

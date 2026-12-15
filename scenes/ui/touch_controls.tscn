@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_touch"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_stick.gd" id="2_stick"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/touch_stick_base.png" id="3_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/touch_stick_knob.png" id="4_knob"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/touch_button.png" id="5_button"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/touch_button_pressed.png" id="6_button_pressed"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_touch")
+
+[node name="MoveStick" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 17.0
+offset_top = 101.0
+offset_right = 71.0
+offset_bottom = 155.0
+mouse_filter = 2
+script = ExtResource("2_stick")
+
+[node name="Base" type="TextureRect" parent="MoveStick"]
+layout_mode = 0
+offset_right = 54.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("3_base")
+
+[node name="Knob" type="TextureRect" parent="MoveStick"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 38.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("4_knob")
+
+[node name="AimStick" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 249.0
+offset_top = 101.0
+offset_right = 303.0
+offset_bottom = 155.0
+mouse_filter = 2
+script = ExtResource("2_stick")
+action_left = &"aim_left"
+action_right = &"aim_right"
+action_up = &"aim_up"
+action_down = &"aim_down"
+hold_action = &"shoot"
+
+[node name="Base" type="TextureRect" parent="AimStick"]
+layout_mode = 0
+offset_right = 54.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("3_base")
+
+[node name="Knob" type="TextureRect" parent="AimStick"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 38.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("4_knob")
+
+[node name="Dodge" type="TouchScreenButton" parent="."]
+position = Vector2(212, 142)
+texture_normal = ExtResource("5_button")
+texture_pressed = ExtResource("6_button_pressed")
+action = "dodge"
+
+[node name="Label" type="Label" parent="Dodge"]
+offset_right = 28.0
+offset_bottom = 28.0
+text = "ROLAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reload" type="TouchScreenButton" parent="."]
+position = Vector2(218, 86)
+texture_normal = ExtResource("5_button")
+texture_pressed = ExtResource("6_button_pressed")
+action = "reload"
+
+[node name="Label" type="Label" parent="Reload"]
+offset_right = 28.0
+offset_bottom = 28.0
+text = "RECAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Switch" type="TouchScreenButton" parent="."]
+position = Vector2(254, 62)
+texture_normal = ExtResource("5_button")
+texture_pressed = ExtResource("6_button_pressed")
+action = "switch_weapon"
+
+[node name="Label" type="Label" parent="Switch"]
+offset_right = 28.0
+offset_bottom = 28.0
+text = "ARMA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Interact" type="TouchScreenButton" parent="."]
+position = Vector2(86, 144)
+texture_normal = ExtResource("5_button")
+texture_pressed = ExtResource("6_button_pressed")
+action = "interact"
+
+[node name="Label" type="Label" parent="Interact"]
+offset_right = 28.0
+offset_bottom = 28.0
+text = "PEGAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pause" type="TouchScreenButton" parent="."]
+position = Vector2(290, 26)
+texture_normal = ExtResource("5_button")
+texture_pressed = ExtResource("6_button_pressed")
+action = "pause"
+
+[node name="Label" type="Label" parent="Pause"]
+offset_right = 28.0
+offset_bottom = 28.0
+text = "II"
+horizontal_alignment = 1
+vertical_alignment = 1

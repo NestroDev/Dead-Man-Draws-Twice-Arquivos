@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dungeon/dungeon.gd" id="1_dungeon"]
+[ext_resource type="TileSet" path="res://resources/tilesets/canyon.tres" id="2_tiles"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/rooms/start_room.tscn" id="4_start"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/rooms/combat_pillars.tscn" id="5_pillars"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/rooms/combat_center_rock.tscn" id="6_center"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/rooms/combat_bars.tscn" id="7_bars"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/rooms/combat_open.tscn" id="8_open"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/rooms/exit_room.tscn" id="9_exit"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cactus_bandit.tscn" id="10_cactus"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/coffin.tscn" id="11_coffin"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spawn_puff.tscn" id="12_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/gate.tscn" id="13_gate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="14_hud"]
+[ext_resource type="Script" path="res://scripts/ui/crosshair.gd" id="15_crosshair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/reticle.png" id="16_reticle"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/the_outsider_loop.ogg" id="17_music"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="18_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="19_end"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="20_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="21_touch"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_level"]
+parsed_geometry_type = 1
+parsed_collision_mask = 5
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation_obstacles"
+agent_radius = 7.0
+
+[node name="Dungeon" type="Node2D"]
+script = ExtResource("1_dungeon")
+start_rooms = Array[PackedScene]([ExtResource("4_start")])
+combat_rooms = Array[PackedScene]([ExtResource("5_pillars"), ExtResource("6_center"), ExtResource("7_bars"), ExtResource("8_open")])
+exit_rooms = Array[PackedScene]([ExtResource("9_exit")])
+enemy_scenes = Array[PackedScene]([ExtResource("10_cactus"), ExtResource("11_coffin")])
+spawn_effect = ExtResource("12_spawn")
+gate_scene = ExtResource("13_gate")
+
+[node name="Floor" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("2_tiles")
+
+[node name="World" type="Node2D" parent="." groups=["navigation_obstacles"]]
+y_sort_enabled = true
+
+[node name="Walls" type="TileMapLayer" parent="World"]
+y_sort_enabled = true
+tile_set = ExtResource("2_tiles")
+
+[node name="Player" parent="World" instance=ExtResource("3_player")]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_level")
+
+[node name="Crosshair" type="Sprite2D" parent="."]
+z_index = 100
+texture = ExtResource("16_reticle")
+script = ExtResource("15_crosshair")
+
+[node name="HUD" parent="." instance=ExtResource("14_hud")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_music")
+autoplay = true
+bus = &"Music"
+
+[node name="RestartTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="TouchControls" parent="." instance=ExtResource("21_touch")]
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("settings_menu") instance=ExtResource("18_pause")]
+settings_menu = NodePath("../SettingsMenu")
+
+[node name="EndScreen" parent="." instance=ExtResource("19_end")]
+
+[node name="SettingsMenu" parent="." instance=ExtResource("20_settings")]
+
+[connection signal="died_for_good" from="World/Player" to="." method="_on_player_died_for_good"]
+[connection signal="timeout" from="RestartTimer" to="." method="_on_restart_timer_timeout"]

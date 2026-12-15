@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/coyote.gd" id="2_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/coyote_frames.tres" id="3_frames"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic_cast.wav" id="4_cast"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic_charge.wav" id="5_charge"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cast"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("4_cast")
+
+[node name="Coyote" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+move_speed = 40.0
+bounty = 25
+max_per_wave = 1
+knockback_scale = 0.8
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_front"
+autoplay = "idle_front"
+offset = Vector2(-50, -49)
+
+[node name="Health" parent="."]
+max_health = 7
+
+[node name="AttackCooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="WanderTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Cast" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_cast")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="Charge" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = ExtResource("5_charge")
+volume_db = -6.0
+bus = &"SFX"
+
+[connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]

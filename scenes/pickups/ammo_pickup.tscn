@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/ammo_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/ammo_box.png" id="2_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ammo.wav" id="3_sound"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_area"]
+radius = 8.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ammo"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("3_sound")
+
+[node name="AmmoPickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+centered = false
+offset = Vector2(-6, -9)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_area")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_ammo")
+volume_db = -2.0
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

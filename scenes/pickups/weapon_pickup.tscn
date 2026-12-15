@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/weapon_pickup.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pickup.wav" id="2_sound"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_area"]
+radius = 14.0
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pickup"]
+random_pitch = 1.03
+streams_count = 1
+stream_0/stream = ExtResource("2_sound")
+
+[node name="WeaponPickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+
+[node name="Sparkles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -6)
+amount = 4
+lifetime = 0.8
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(9, 5)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+scale_amount_min = 1.0
+scale_amount_max = 1.0
+color = Color(1, 0.95, 0.7, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_area")
+
+[node name="Prompt" type="Label" parent="."]
+z_index = 50
+offset_left = -60.0
+offset_top = -26.0
+offset_right = 60.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.18, 1)
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_pickup")
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

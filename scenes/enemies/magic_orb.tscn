@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapons/magic_orb.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://scenes/fx/wall_impact.tscn" id="3_wall"]
+[ext_resource type="PackedScene" path="res://scenes/fx/hit_spark.tscn" id="4_hit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_orb"]
+radius = 3.0
+
+[node name="MagicOrb" type="Area2D"]
+z_index = 2
+collision_layer = 16
+collision_mask = 129
+monitorable = false
+script = ExtResource("1_bullet")
+speed = 75.0
+max_distance = 150.0
+wall_impact = ExtResource("3_wall")
+hit_effect = ExtResource("4_hit")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="Glow" type="CPUParticles2D" parent="."]
+amount = 6
+lifetime = 0.35
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 2.0
+gravity = Vector2(0, 0)
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.85, 0.55, 1, 0.6)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_orb")
+
+[node name="Lifetime" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Lifetime" to="." method="queue_free"]

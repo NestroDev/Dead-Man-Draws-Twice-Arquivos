@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/cactus_bandit.gd" id="2_script"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/cactus_bandit_frames.tres" id="3_frames"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy_shoot.wav" id="4_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/telegraph.wav" id="5_telegraph"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_shoot"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("4_shoot")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_telegraph"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("5_telegraph")
+
+[node name="CactusBandit" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+move_speed = 48.0
+bounty = 10
+
+[node name="Sprite" parent="."]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_front"
+autoplay = "idle_front"
+offset = Vector2(-22, -39)
+
+[node name="Health" parent="."]
+max_health = 4
+
+[node name="AttackCooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="StrafeTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_shoot")
+volume_db = -4.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="Telegraph" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_telegraph")
+volume_db = -6.0
+bus = &"SFX"
+
+[connection signal="timeout" from="StrafeTimer" to="." method="_on_strafe_timer_timeout"]

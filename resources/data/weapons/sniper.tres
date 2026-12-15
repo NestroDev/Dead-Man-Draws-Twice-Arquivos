@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://mukot16kpuyt"]
+
+[ext_resource type="Script" uid="uid://c3o5ww8wjlj63" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dcxgsrv4bioy8" path="res://assets/sprites/weapons/sniper.png" id="2_sprite"]
+[ext_resource type="Texture2D" uid="uid://d36xxrnv30cj" path="res://assets/sprites/ui/bullet_full.png" id="3_full"]
+[ext_resource type="Texture2D" uid="uid://berfaqvqrvfw7" path="res://assets/sprites/ui/bullet_empty.png" id="4_empty"]
+[ext_resource type="Texture2D" uid="uid://chiw7sc3s1h6q" path="res://assets/sprites/weapons/casing.png" id="5_casing"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/sniper_bullet.tscn" id="6_bullet"]
+[ext_resource type="AudioStream" uid="uid://7ogiyto8qyk3" path="res://assets/audio/sfx/sniper_shot.wav" id="7_shoot"]
+[ext_resource type="AudioStream" uid="uid://bwegl2x227q5e" path="res://assets/audio/sfx/sniper_bolt.wav" id="8_lever"]
+[ext_resource type="AudioStream" uid="uid://6hykqfxgkg2q" path="res://assets/audio/sfx/sniper_insert.wav" id="9_insert"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_lever"]
+random_pitch = 1.04
+streams_count = 1
+stream_0/stream = ExtResource("8_lever")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_insert"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("9_insert")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_shoot"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("7_shoot")
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Rifle de Precisão"
+sprite = ExtResource("2_sprite")
+grip = Vector2(5, 8)
+muzzle = Vector2(29, 4.5)
+ammo_icon_full = ExtResource("3_full")
+ammo_icon_empty = ExtResource("4_empty")
+casing_texture = ExtResource("5_casing")
+fire_cooldown = 1.0
+projectile_scene = ExtResource("6_bullet")
+spread_deg = 0.0
+projectile_speed = 650.0
+damage = 6
+knockback = 170.0
+magazine_size = 5
+reload_per_shell = true
+reload_time = 0.45
+max_reserve = 4
+recoil_push = 75.0
+shake = 3.5
+kick = 1.8
+cycle_delay = 0.9
+cycle_sound = SubResource("AudioStreamRandomizer_lever")
+laser_sight = true
+camera_reach = 50.0
+shoot_sound = SubResource("AudioStreamRandomizer_shoot")
+reload_start_sound = SubResource("AudioStreamRandomizer_lever")
+reload_step_sound = SubResource("AudioStreamRandomizer_insert")
+reload_done_sound = SubResource("AudioStreamRandomizer_lever")

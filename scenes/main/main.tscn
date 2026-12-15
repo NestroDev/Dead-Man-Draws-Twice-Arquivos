@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://re7cq8ey4frt"]
+
+[ext_resource type="PackedScene" path="res://scenes/dungeon/dungeon.tscn" id="1_dungeon"]
+
+[node name="Main" type="Node" unique_id=1334339262]
+
+[node name="Dungeon" parent="." unique_id=1357773425 instance=ExtResource("1_dungeon")]

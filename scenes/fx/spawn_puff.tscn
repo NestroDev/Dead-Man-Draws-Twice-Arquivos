@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/one_shot_particles.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/spawn.wav" id="2_spawn"]
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_spawn"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("2_spawn")
+
+[node name="SpawnPuff" type="CPUParticles2D"]
+emitting = false
+amount = 14
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+local_coords = true
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+damping_min = 20.0
+damping_max = 40.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_shrink")
+color = Color(0.6, 0.45, 0.64, 1)
+color_ramp = SubResource("Gradient_fade")
+script = ExtResource("1_script")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_spawn")
+volume_db = -6.0
+autoplay = true
+bus = &"SFX"
+

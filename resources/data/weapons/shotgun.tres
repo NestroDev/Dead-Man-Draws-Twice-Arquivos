@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cn52eskrkksxw"]
+
+[ext_resource type="Script" uid="uid://c3o5ww8wjlj63" path="res://scripts/weapons/weapon_data.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://yk7b844i0gx3" path="res://assets/sprites/weapons/shotgun.png" id="2_sprite"]
+[ext_resource type="Texture2D" uid="uid://b8exdpkfinr34" path="res://assets/sprites/ui/shell_full.png" id="3_full"]
+[ext_resource type="Texture2D" uid="uid://c1unutmw6opoi" path="res://assets/sprites/ui/shell_empty.png" id="4_empty"]
+[ext_resource type="Texture2D" uid="uid://ddf18vcyupbj1" path="res://assets/sprites/weapons/shell_casing.png" id="5_casing"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/pellet.tscn" id="6_pellet"]
+[ext_resource type="AudioStream" uid="uid://bbxhpjteab5rq" path="res://assets/audio/sfx/shotgun.wav" id="7_shoot"]
+[ext_resource type="AudioStream" uid="uid://dbktvg64612ab" path="res://assets/audio/sfx/shotgun_open.wav" id="8_open"]
+[ext_resource type="AudioStream" uid="uid://ddaas8o0fq23c" path="res://assets/audio/sfx/shell_insert.wav" id="9_insert"]
+[ext_resource type="AudioStream" uid="uid://bq6inkjqjnfj7" path="res://assets/audio/sfx/shotgun_close.wav" id="10_close"]
+[ext_resource type="Texture2D" uid="uid://bq3uvfcehlyk2" path="res://assets/sprites/weapons/shell_loaded.png" id="11_loaded"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_close"]
+random_pitch = 1.04
+streams_count = 1
+stream_0/stream = ExtResource("10_close")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_open"]
+random_pitch = 1.04
+streams_count = 1
+stream_0/stream = ExtResource("8_open")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_insert"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("9_insert")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_shoot"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("7_shoot")
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Doze de Cano Duplo"
+sprite = ExtResource("2_sprite")
+grip = Vector2(5, 5)
+muzzle = Vector2(21, 2)
+ammo_icon_full = ExtResource("3_full")
+ammo_icon_empty = ExtResource("4_empty")
+casing_texture = ExtResource("5_casing")
+break_action = true
+hinge = Vector2(9, 4)
+loaded_shell_texture = ExtResource("11_loaded")
+fire_cooldown = 0.35
+projectile_scene = ExtResource("6_pellet")
+projectiles_per_shot = 6
+spread_deg = 30.0
+projectile_speed = 300.0
+speed_variation = 0.2
+max_distance = 90.0
+knockback = 130.0
+magazine_size = 2
+reload_per_shell = true
+reload_time = 0.45
+max_reserve = 16
+recoil_push = 90.0
+shake = 3.5
+kick = 1.6
+shoot_sound = SubResource("AudioStreamRandomizer_shoot")
+reload_start_sound = SubResource("AudioStreamRandomizer_open")
+reload_step_sound = SubResource("AudioStreamRandomizer_insert")
+reload_done_sound = SubResource("AudioStreamRandomizer_close")

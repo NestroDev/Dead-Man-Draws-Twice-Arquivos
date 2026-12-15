@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="FloorTheme" format=3]
+
+[ext_resource type="Script" path="res://scripts/dungeon/floor_theme.gd" id="1_script"]
+[ext_resource type="TileSet" path="res://resources/tilesets/fort.tres" id="2_tiles"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/first_encounter_loop.ogg" id="3_music"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/atlas.png" id="4_atlas"]
+[ext_resource type="PackedScene" path="res://scenes/props/fence.tscn" id="5_fence"]
+[ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="6_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="7_crate"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cactus_bandit.tscn" id="e_cactus"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/coffin.tscn" id="e_coffin"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/coyote.tscn" id="e_coyote"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "O FORTE"
+tile_set = ExtResource("2_tiles")
+floor_tiles = Array[Vector2i]([Vector2i(16, 34), Vector2i(17, 34), Vector2i(18, 34), Vector2i(19, 34), Vector2i(16, 35), Vector2i(17, 35), Vector2i(18, 35), Vector2i(19, 35), Vector2i(16, 36), Vector2i(17, 36), Vector2i(18, 36), Vector2i(19, 36)])
+rare_floor_tiles = Array[Vector2i]([])
+music = ExtResource("3_music")
+background_color = Color(0.1, 0.14, 0.11, 1)
+enemy_scenes = Array[PackedScene]([ExtResource("e_cactus"), ExtResource("e_coffin"), ExtResource("e_coyote")])
+decor_texture = ExtResource("4_atlas")
+cover = Array[PackedScene]([ExtResource("5_fence"), ExtResource("6_barrel"), ExtResource("7_crate")])
+cover_per_room = Vector2i(4, 6)
+decor = Array[Rect2]([Rect2(162, 422, 13, 8), Rect2(179, 423, 11, 6), Rect2(162, 501, 12, 9), Rect2(176, 500, 16, 11), Rect2(163, 502, 10, 7)])
+obstacles = Array[Rect2]([Rect2(112, 480, 32, 32), Rect2(255, 351, 34, 34), Rect2(434, 404, 60, 44), Rect2(64, 452, 16, 12), Rect2(32, 465, 15, 15), Rect2(163, 481, 12, 15), Rect2(145, 483, 14, 12)])
+wall_decor = Array[Rect2]([Rect2(209, 389, 30, 23)])
+decor_per_room = Vector2i(10, 16)
+obstacles_per_room = Vector2i(2, 3)
+wall_decor_chance = 0.06
